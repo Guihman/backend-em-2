@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:3000
+@apiUrl = {{baseUrl}}/api
+@contentType = application/json
+
+### Raiz da aplicação
+GET {{baseUrl}}/
+
+### Raiz da API
+GET {{apiUrl}}/
+
+### Health check
+GET {{apiUrl}}/health
+
+### Listar leituras com paginação
+GET {{apiUrl}}/leituras?page=1&limit=10
+
+### Listar leituras por estação
+GET {{apiUrl}}/leituras?page=1&limit=10&station_id=EM-ARACATUBA-01
+
+### Listar leituras por intervalo de datas
+GET {{apiUrl}}/leituras?page=1&limit=10&data_inicio=2026-01-10T00:00:00Z&data_fim=2026-01-12T23:59:59Z
+
+### Buscar leitura por ID
+GET {{apiUrl}}/leituras/1
+
+### Criar leitura com ponto decimal
+POST {{apiUrl}}/leituras
+Content-Type: {{contentType}}
+
+{
+  "station_id": "EM-ARACATUBA-01",
+  "timestamp": "2026-02-01T08:00:00Z",
+  "temperature_c": 25.5,
+  "humidity_pct": 62.4
+}
+
+### Criar leitura com vírgula decimal
+POST {{apiUrl}}/leituras
+Content-Type: {{contentType}}
+
+{
+  "station_id": "EM-BIRIGUI-01",
+  "timestamp": "2026-02-01T09:00:00Z",
+  "temperature_c": "25,5",
+  "humidity_pct": "60,2"
+}
+
+### Atualizar leitura
+PUT {{apiUrl}}/leituras/1
+Content-Type: {{contentType}}
+
+{
+  "station_id": "EM-ARACATUBA-01",
+  "timestamp": "2026-02-01T10:00:00Z",
+  "temperature_c": 27.1,
+  "humidity_pct": 59.8
+}
+
+### Remover leitura por ID
+DELETE {{apiUrl}}/leituras/1
+
+### Remover todas as leituras e reiniciar identidade
+DELETE {{apiUrl}}/leituras
